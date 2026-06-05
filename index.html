@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍺 ¿VAMOS A BEBER? 🍺 (Decisión científica avalada por gatos)</title>
+<style>
+  /* ====================================================================
+     🍺 VAMOS A BEBER - La página más absurda del universo conocido 🍺
+     ==================================================================== */
+
+  :root {
+    --cerveza: #ffb300;
+    --espuma: #fff8e1;
+    --rojo-borracho: #ff1744;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif;
+    background: linear-gradient(135deg, #2b1055, #7597de, #ffb300, #ff1744, #2b1055);
+    background-size: 400% 400%;
+    animation: fondoFiesta 12s ease infinite;
+    color: #fff;
+    overflow-x: hidden;
+    text-align: center;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewport="0 0 40 40"><text y="32" font-size="32">🍺</text></svg>'), auto;
+    min-height: 100vh;
+  }
+
+  @keyframes fondoFiesta {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ---------- TÍTULO RIDÍCULO ---------- */
+  .titulo-gigante {
+    font-size: clamp(2.5rem, 10vw, 7rem);
+    font-weight: 900;
+    margin-top: 30px;
+    text-shadow: 4px 4px 0 #000, -2px -2px 0 var(--rojo-borracho), 0 0 30px var(--cerveza);
+    animation: tiembla 0.4s infinite alternate, arcoiris 4s infinite;
+    letter-spacing: 2px;
+    transform: rotate(-2deg);
+  }
+
+  @keyframes tiembla {
+    from { transform: rotate(-2deg) translate(0, 0); }
+    to   { transform: rotate(2deg) translate(2px, -3px); }
+  }
+
+  @keyframes arcoiris {
+    0%   { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+  }
+
+  .subtitulo {
+    font-size: clamp(1rem, 3vw, 1.8rem);
+    margin: 15px auto 30px;
+    max-width: 700px;
+    padding: 0 20px;
+    text-shadow: 2px 2px 0 #000;
+    animation: pulsa 1.5s infinite;
+  }
+
+  @keyframes pulsa {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.05); }
+  }
+
+  /* ---------- BOTÓN PRINCIPAL DESQUICIADO ---------- */
+  .boton-beber {
+    font-family: inherit;
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    font-weight: 900;
+    padding: 30px 60px;
+    margin: 20px;
+    border: 6px solid #000;
+    border-radius: 60px;
+    background: linear-gradient(45deg, var(--cerveza), #ff6f00, var(--rojo-borracho));
+    background-size: 200% 200%;
+    color: #fff;
+    text-shadow: 3px 3px 0 #000;
+    box-shadow: 0 10px 0 #000, 0 15px 25px rgba(0,0,0,0.5);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    animation: latido 1s infinite, arcoiris 3s infinite;
+    position: relative;
+    z-index: 10;
+  }
+
+  @keyframes latido {
+    0%, 100% { transform: scale(1) rotate(-1deg); }
+    50%      { transform: scale(1.08) rotate(1deg); }
+  }
+
+  .boton-beber:hover {
+    transform: scale(1.4) rotate(5deg) !important;
+    box-shadow: 0 20px 0 #000, 0 0 60px var(--cerveza), 0 0 100px var(--rojo-borracho);
+    letter-spacing: 5px;
+  }
+
+  .boton-beber:active {
+    transform: scale(0.9) rotate(-8deg) !important;
+    box-shadow: 0 2px 0 #000;
+  }
+
+  /* El botón del "no" flota libre por la pantalla y HUYE de ti */
+  .boton-no {
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 14px 26px;
+    border: 4px dashed var(--rojo-borracho);
+    border-radius: 25px;
+    background: rgba(0,0,0,0.55);
+    color: #fff;
+    cursor: pointer;
+    text-shadow: 2px 2px 0 #000;
+    box-shadow: 0 6px 0 #000, 0 0 20px var(--rojo-borracho);
+    position: fixed;
+    z-index: 9000;
+    transition: top 0.25s cubic-bezier(0.68,-0.55,0.27,1.55),
+                left 0.25s cubic-bezier(0.68,-0.55,0.27,1.55),
+                transform 0.2s;
+    animation: nerviosito 0.8s infinite;
+  }
+  @keyframes nerviosito {
+    0%,100% { transform: rotate(-3deg); }
+    50%     { transform: rotate(3deg); }
+  }
+  .boton-no:hover { box-shadow: 0 6px 0 #000, 0 0 35px var(--rojo-borracho); }
+
+  /* ---------- MARCADOR DE CHELAS ---------- */
+  .marcador {
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    font-weight: 900;
+    margin: 20px;
+    background: rgba(0,0,0,0.4);
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: 30px;
+    border: 4px solid var(--cerveza);
+    text-shadow: 2px 2px 0 #000;
+  }
+  #contador { color: var(--cerveza); font-size: 1.4em; }
+
+  /* ---------- GATOS ---------- */
+  .galeria {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 40px 20px;
+  }
+
+  .gato-card {
+    background: rgba(255,255,255,0.1);
+    border: 5px solid #fff;
+    border-radius: 25px;
+    padding: 15px;
+    width: 230px;
+    backdrop-filter: blur(4px);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  }
+
+  .gato-card img {
+    width: 100%;
+    border-radius: 15px;
+    display: block;
+    transition: all 0.3s;
+  }
+
+  .gato-card:hover {
+    transform: scale(1.25) rotate(-6deg);
+    z-index: 100;
+    box-shadow: 0 0 50px var(--cerveza);
+    border-color: var(--cerveza);
+  }
+  .gato-card:hover img {
+    filter: saturate(2) contrast(1.3);
+    transform: rotate(6deg);
+  }
+
+  .gato-nombre {
+    font-weight: 900;
+    margin-top: 10px;
+    font-size: 1.1rem;
+    text-shadow: 2px 2px 0 #000;
+  }
+  .gato-frase {
+    font-size: 0.85rem;
+    margin-top: 6px;
+    opacity: 0.9;
+    font-style: italic;
+  }
+
+  /* ---------- EMOJIS FLOTANTES ---------- */
+  .flotante {
+    position: fixed;
+    font-size: 2.5rem;
+    pointer-events: none;
+    z-index: 5;
+    animation: subir linear infinite;
+    user-select: none;
+  }
+  @keyframes subir {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ---------- CARTEL DE MENSAJE RANDOM ---------- */
+  .cartel-random {
+    background: rgba(0,0,0,0.5);
+    border: 4px dotted var(--espuma);
+    border-radius: 20px;
+    max-width: 600px;
+    margin: 25px auto;
+    padding: 20px;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    font-weight: bold;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 2px 2px 0 #000;
+    transition: transform 0.2s;
+  }
+
+  /* ---------- BARRA DE "NIVEL DE SED" ---------- */
+  .barra-contenedor {
+    max-width: 500px;
+    margin: 20px auto;
+    background: rgba(0,0,0,0.4);
+    border: 4px solid #fff;
+    border-radius: 30px;
+    overflow: hidden;
+    height: 40px;
+    position: relative;
+  }
+  .barra-relleno {
+    height: 100%;
+    width: 95%;
+    background: linear-gradient(90deg, var(--cerveza), var(--rojo-borracho));
+    animation: arcoiris 3s infinite;
+    border-radius: 30px;
+  }
+  .barra-texto {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: 900;
+    text-shadow: 1px 1px 0 #000;
+    white-space: nowrap;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    padding: 40px 20px 60px;
+    font-size: 0.9rem;
+    opacity: 0.85;
+    text-shadow: 1px 1px 0 #000;
+  }
+
+  /* ---------- EFECTO TERREMOTO ---------- */
+  .terremoto { animation: terremoto 0.4s; }
+  @keyframes terremoto {
+    0%,100% { transform: translate(0,0); }
+    20% { transform: translate(-15px, 8px) rotate(-1deg); }
+    40% { transform: translate(15px, -8px) rotate(1deg); }
+    60% { transform: translate(-12px, -6px); }
+    80% { transform: translate(12px, 6px); }
+  }
+
+  /* ---------- TEXTO QUE APARECE AL HACER CLICK ---------- */
+  .pop {
+    position: fixed;
+    pointer-events: none;
+    font-size: 2rem;
+    font-weight: 900;
+    z-index: 9999;
+    text-shadow: 2px 2px 0 #000;
+    animation: popUp 1s ease-out forwards;
+  }
+  @keyframes popUp {
+    0%   { transform: translateY(0) scale(0.5); opacity: 1; }
+    100% { transform: translateY(-150px) scale(1.8); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+  <h1 class="titulo-gigante">🍺 ¿VAMOS A BEBER? 🍺</h1>
+  <p class="subtitulo">La pregunta más importante de la historia de la humanidad, respondida por un comité de gatos altamente capacitados y moderadamente sobrios.</p>
+
+  <div class="marcador">🍺 Chelas pedidas: <span id="contador">0</span></div>
+
+  <div>
+    <button class="boton-beber" onclick="beber()">¡SÍ, OBVIO! 🍻</button>
+  </div>
+
+  <!-- Este botón flota libre por la pantalla y arranca cuando lo persigues -->
+  <button class="boton-no" id="botonNo"
+          onmouseover="huir(this)"
+          onmousedown="huir(this)"
+          onclick="atrapaste()">no, gracias 🙄</button>
+
+  <div class="cartel-random" id="cartel">Cargando excusa científica para beber...</div>
+
+  <div class="barra-contenedor">
+    <div class="barra-relleno"></div>
+    <div class="barra-texto">NIVEL DE SED: CRÍTICO 🔥</div>
+  </div>
+
+  <h2 style="margin-top:40px; font-size:clamp(1.5rem,5vw,3rem); text-shadow:3px 3px 0 #000;">🐱 EL COMITÉ DE GATOS OPINA 🐱</h2>
+  <p class="subtitulo" style="margin-top:5px;">(Pasa el mouse por encima de cada experto. No los hagas enojar.)</p>
+
+  <div class="galeria" id="galeria">
+    <!-- Las cards se generan con JS para añadir interacción graciosa -->
+  </div>
+
+  <footer>
+    <p>⚠️ Disclaimer absurdo: esta página fue 100% aprobada por 6 gatos, 0 abogados y aproximadamente 1.5 cervezas.</p>
+    <p>🍺 Bebé con responsabilidad. O con un gato. Idealmente ambos. 🐱</p>
+    <p style="margin-top:10px; opacity:0.6;">Hecho con amor, caos y demasiado tiempo libre. 🌀</p>
+  </footer>
+
+<script>
+/* ====================================================================
+   🔊 SONIDOS OPCIONALES
+   --------------------------------------------------------------------
+   ¿Quieres que la página HAGA RUIDO? Descomenta las líneas marcadas
+   con   // 🔊   y pon archivos de audio en la misma carpeta:
+       - sonidoBeber.mp3   (un "glup glup" o "salud!")
+       - sonidoMeow.mp3    (un maullido)
+   Luego descomenta la función reproducir() de abajo. ¡Listo!
+   ==================================================================== */
+
+// 🔊 const audioBeber = new Audio('sonidoBeber.mp3');
+// 🔊 const audioMeow  = new Audio('sonidoMeow.mp3');
+
+function reproducir(tipo) {
+  // 🔊 if (tipo === 'beber') { audioBeber.currentTime = 0; audioBeber.play(); }
+  // 🔊 if (tipo === 'meow')  { audioMeow.currentTime  = 0; audioMeow.play();  }
+}
+
+/* ---------- MENSAJES ALEATORIOS ABSURDOS ---------- */
+const mensajes = [
+  "🍺 Un estudio (inventado por mí) confirma: beber chela hidrata el alma.",
+  "🐱 El gato dice que sí. El gato siempre dice que sí.",
+  "🧪 Científicamente, una cerveza sola se ve triste. Hay que acompañarla.",
+  "💸 La billetera dijo no, pero la sed dijo 'cállate billetera'.",
+  "🍻 Si no puedes con tu sed... úneteles. ¡SALUD!",
+  "🌮 Recordatorio: la cerveza es básicamente pan líquido. Eso es desayuno.",
+  "🤝 'Una y nos vamos' — Mentira histórica nº1 de la humanidad.",
+  "🚀 Houston, tenemos sed.",
+  "🧠 Tu única neurona y yo opinamos lo mismo: VAMOS.",
+  "📈 Las acciones de la cervecería suben cuando tú decides. Sé patriota.",
+  "🐈 El gato enojado se enoja MÁS si no bebes. ¿Quieres eso? No.",
+  "⏰ Son las 5 en algún lugar del mundo. Probablemente. No revisé.",
+  "💃 La pista de baile no se va a humillar sola.",
+  "🍺 Beber es como abrazar a un amigo, pero por dentro y frío.",
+  "🛸 Aliens detectaron tu sed desde el espacio. No los decepciones.",
+  "🎺 Cada vez que dudas en beber, un gato pierde un bigote.",
+  "🧊 El hielo se está derritiendo de la emoción. ¡Apúrate!",
+  "🦸 Con grandes cervezas vienen grandes responsabilidades. Asume.",
+];
+
+const cartel = document.getElementById('cartel');
+function mensajeRandom() {
+  const m = mensajes[Math.floor(Math.random() * mensajes.length)];
+  cartel.textContent = m;
+  cartel.style.transform = 'scale(1.15) rotate(' + (Math.random()*6-3) + 'deg)';
+  setTimeout(() => cartel.style.transform = 'scale(1) rotate(0deg)', 200);
+}
+mensajeRandom();
+setInterval(mensajeRandom, 3500);
+
+/* ---------- CONTADOR DE CHELAS + EFECTOS AL BEBER ---------- */
+let chelas = 0;
+const popsTexto = ["¡SALUD! 🍻", "¡GLUP! 🍺", "¡OTRA! 🤤", "¡VAMOS! 🚀", "¡PROST! 🇩🇪", "¡UNA MÁS! 😈", "🐱 MIAU SALUD"];
+
+function beber() {
+  chelas++;
+  document.getElementById('contador').textContent = chelas;
+  reproducir('beber');                       // 🔊 sonido al beber
+
+  // Texto que sale volando
+  const pop = document.createElement('div');
+  pop.className = 'pop';
+  pop.textContent = popsTexto[Math.floor(Math.random()*popsTexto.length)];
+  pop.style.left = (window.innerWidth/2 + (Math.random()*200-100)) + 'px';
+  pop.style.top  = (window.innerHeight/3) + 'px';
+  pop.style.color = ['#ffb300','#ff1744','#fff','#76ff03'][Math.floor(Math.random()*4)];
+  document.body.appendChild(pop);
+  setTimeout(() => pop.remove(), 1000);
+
+  // Lluvia de emojis extra
+  for (let i = 0; i < 6; i++) crearFlotante(true);
+
+  // Terremoto cada 5 chelas
+  if (chelas % 5 === 0) {
+    document.body.classList.add('terremoto');
+    setTimeout(() => document.body.classList.remove('terremoto'), 400);
+    cartel.textContent = "🌍 ¡" + chelas + " CHELAS! El planeta tiembla de aprobación.";
+  }
+
+  // Hitos absurdos
+  if (chelas === 10) cartel.textContent = "🏆 ¡10 CHELAS! Eres oficialmente leyenda de bar.";
+  if (chelas === 25) cartel.textContent = "🚑 25 chelas... ¿bebes tú o el gato? Pide un agua, campeón.";
+  if (chelas === 50) cartel.textContent = "👑 50 CHELAS. Inclínate, plebe, ante la realeza de la sed.";
+}
+
+/* ---------- BOTÓN "NO" QUE ARRANCA POR TODA LA PANTALLA ---------- */
+const botonNo = document.getElementById('botonNo');
+let intentosNo = 0;
+const burlas = [
+  "no, gracias 🙄", "atrápame 😏", "nope 🏃", "jaja no 😂", "más lento 🐢",
+  "ni ahí 🙅", "casi 😜", "soy rápido 💨", "ja, ja 😈", "imposible 🍺"
+];
+
+// Posición inicial visible (centrado abajo del botón SÍ)
+function colocarNo() {
+  botonNo.style.left = (window.innerWidth / 2 - botonNo.offsetWidth / 2) + 'px';
+  botonNo.style.top  = (window.innerHeight * 0.62) + 'px';
+}
+window.addEventListener('load', colocarNo);
+
+function huir(btn) {
+  intentosNo++;
+  const w = btn.offsetWidth, h = btn.offsetHeight;
+  // Salta a un punto aleatorio garantizando que quede DENTRO de la pantalla
+  const maxX = window.innerWidth  - w - 20;
+  const maxY = window.innerHeight - h - 20;
+  const x = Math.max(10, Math.random() * maxX);
+  const y = Math.max(10, Math.random() * maxY);
+  btn.style.left = x + 'px';
+  btn.style.top  = y + 'px';
+  btn.textContent = burlas[intentosNo % burlas.length];
+
+  if (intentosNo === 8)  cartel.textContent = "🏃 ¿8 intentos? Acéptalo, vas a beber igual.";
+  if (intentosNo === 15) cartel.textContent = "😂 15 intentos persiguiendo un botón. Mejor una chela, ¿no?";
+}
+
+// Si por milagro le hacen click
+function atrapaste() {
+  alert("JAJA imposible... bueno, lo lograste 🤯 pero el botón del NO igual no funciona. Decisión tomada: ¡VAMOS A BEBER! 🍺");
+}
+
+// Si cambias el tamaño de la ventana, lo reubicamos para que no se pierda
+window.addEventListener('resize', colocarNo);
+
+/* ---------- EMOJIS FLOTANTES DE FONDO ---------- */
+const emojis = ['🍺','🍻','🐱','🍷','🥂','🍾','😺','🎉','✨','🤤','🐈','🍸'];
+function crearFlotante(rapido) {
+  const f = document.createElement('div');
+  f.className = 'flotante';
+  f.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  f.style.left = Math.random()*100 + 'vw';
+  f.style.bottom = '-60px';
+  f.style.fontSize = (1.5 + Math.random()*2.5) + 'rem';
+  const dur = rapido ? (2 + Math.random()*2) : (5 + Math.random()*6);
+  f.style.animationDuration = dur + 's';
+  document.body.appendChild(f);
+  setTimeout(() => f.remove(), dur*1000);
+}
+setInterval(crearFlotante, 600);
+
+/* ---------- GENERAR GATOS DEL COMITÉ ---------- */
+const gatos = [
+  { img: 'gato cerveza.jpg',           nombre: 'Don Quilmes',      frase: '"Yo ya traje la birra. ¿Y tú?"',          reaccion: '🍺 Don Quilmes aprueba enérgicamente.' },
+  { img: 'gato feliz.jpg',             nombre: 'El Optimista',     frase: '"¡SIIIII VAMOS JEJEJE!"',                  reaccion: '😜 El Optimista no puede creer su suerte.' },
+  { img: 'gato sacando la lengua.jpg', nombre: 'El Sediento',      frase: '"BLEEEH dame algo de tomar YA"',           reaccion: '👅 El Sediento babea de pura ansiedad.' },
+  { img: 'gato analisando.jpg',        nombre: 'El Analista',      frase: '"Mmm... los datos sugieren: chela."',      reaccion: '🤚 El Analista calcula 0% de razones para no ir.' },
+  { img: 'gato enojado 2.jpg',         nombre: 'El Desconfiado',   frase: '"¿Una sola? No te creo nada."',            reaccion: '🤨 El Desconfiado levanta una ceja (dibujada).' },
+  { img: 'gato enojado.jpg',           nombre: 'El Furioso',       frase: '"NO ME HAGAS ESPERAR. VAMOS."',            reaccion: '😾 El Furioso exige bebida INMEDIATAMENTE.' },
+];
+
+const galeria = document.getElementById('galeria');
+gatos.forEach(g => {
+  const card = document.createElement('div');
+  card.className = 'gato-card';
+  card.innerHTML = `
+    <img src="${g.img}" alt="${g.nombre}" draggable="false">
+    <div class="gato-nombre">${g.nombre}</div>
+    <div class="gato-frase">${g.frase}</div>
+  `;
+  // Al pasar el mouse: mensaje en el cartel + ruidito opcional
+  card.addEventListener('mouseenter', () => {
+    cartel.textContent = g.reaccion;
+    reproducir('meow');                      // 🔊 maullido al pasar el mouse
+  });
+  // Al hacer click en un gato: confeti de cervezas
+  card.addEventListener('click', () => {
+    for (let i = 0; i < 12; i++) crearFlotante(true);
+    cartel.textContent = "🐱 " + g.nombre + " dice: ¡por eso te quiero, vamos a beber!";
+  });
+  galeria.appendChild(card);
+});
+
+/* ---------- KONAMI CODE SECRETO: modo DISCOTECA ---------- */
+let secuencia = [];
+const codigo = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown'];
+document.addEventListener('keydown', e => {
+  secuencia.push(e.key);
+  secuencia = secuencia.slice(-4);
+  if (secuencia.join() === codigo.join()) {
+    document.body.style.animationDuration = '1s';
+    for (let i = 0; i < 40; i++) crearFlotante(true);
+    cartel.textContent = "🪩 ¡MODO DISCOTECA ACTIVADO! Que tiemble el bar 🕺💃";
+  }
+});
+
+/* ---------- MENSAJE EN LA CONSOLA PARA CURIOSOS ---------- */
+console.log("%c🍺 ¿Andas husmeando el código? Eso merece una chela. SALUD. 🐱",
+  "font-size:18px; color:#ffb300; font-weight:bold; text-shadow:1px 1px 0 #000;");
+</script>
+</body>
+</html>
